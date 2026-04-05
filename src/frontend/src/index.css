@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Serif Display";
+  src: url("/assets/fonts/DMSerifDisplay.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Page background: soft off-white #F2F4F3 */
+    --background: 0.963 0.004 168;
+    /* Primary text: near-black #1B1E1D */
+    --foreground: 0.18 0.006 167;
+
+    /* Card: white */
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.006 167;
+
+    /* Popover */
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.006 167;
+
+    /* Primary CTA: dark charcoal #2A2E2D */
+    --primary: 0.245 0.005 168;
+    --primary-foreground: 0.98 0 0;
+
+    /* Secondary: muted teal #7FA9A1 */
+    --secondary: 0.673 0.064 193;
+    --secondary-foreground: 0.98 0 0;
+
+    /* Muted: secondary text #5F6663 */
+    --muted: 0.93 0.006 165;
+    --muted-foreground: 0.54 0.015 165;
+
+    /* Accent: teal-tinted */
+    --accent: 0.91 0.018 190;
+    --accent-foreground: 0.18 0.006 167;
+
+    /* Destructive */
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 1 0 0;
+
+    /* Border: subtle gray */
+    --border: 0.89 0.008 168;
+    --input: 0.89 0.008 168;
+    --ring: 0.245 0.005 168;
+
+    /* Header bar: #E6ECEA tinted */
+    --header: 0.93 0.012 175;
+
+    /* Footer: dark charcoal */
+    --footer: 0.2 0.008 168;
+    --footer-foreground: 0.9 0.006 165;
+
+    /* Clock face: matte white #F6F6F4 */
+    --clock-face: 0.974 0.003 168;
+    /* Metallic rim: #6B6E70 */
+    --clock-rim: 0.54 0.007 222;
+
+    /* Chart */
+    --chart-1: 0.245 0.005 168;
+    --chart-2: 0.673 0.064 193;
+    --chart-3: 0.827 0.189 84;
+    --chart-4: 0.627 0.265 303;
+    --chart-5: 0.769 0.188 70;
+
+    --sidebar: 0.985 0 0;
+    --sidebar-foreground: 0.145 0 0;
+    --sidebar-primary: 0.245 0.005 168;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.97 0 0;
+    --sidebar-accent-foreground: 0.205 0 0;
+    --sidebar-border: 0.922 0 0;
+    --sidebar-ring: 0.708 0 0;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: "DM Serif Display", "Plus Jakarta Sans", system-ui, serif;
+  }
+}
