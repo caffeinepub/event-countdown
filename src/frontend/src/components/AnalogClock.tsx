@@ -27,11 +27,10 @@ export default function AnalogClock({ size = 300 }: { size?: number }) {
 
   const cx = size / 2;
   const cy = size / 2;
-  const r = size / 2 - 6; // inner radius for face
-  const rimR = size / 2 - 2; // rim radius
+  const r = size / 2 - 6;
+  const rimR = size / 2 - 2;
 
-  // Angles
-  const secondDeg = time.seconds * 6; // 6 deg per second
+  const secondDeg = time.seconds * 6;
   const minuteDeg = time.minutes * 6 + time.seconds * 0.1;
   const hourDeg = time.hours * 30 + time.minutes * 0.5;
 
@@ -56,7 +55,6 @@ export default function AnalogClock({ size = 300 }: { size?: number }) {
     return `M ${tail.x},${tail.y} L ${perp1.x},${perp1.y} L ${tip.x},${tip.y} L ${perp2.x},${perp2.y} Z`;
   }
 
-  // Tick marks
   const ticks = Array.from({ length: 60 }, (_, i) => {
     const angle = i * 6;
     const isHour = i % 5 === 0;
@@ -67,7 +65,6 @@ export default function AnalogClock({ size = 300 }: { size?: number }) {
     return { outer, inner, isHour };
   });
 
-  // Numerals
   const numerals = Array.from({ length: 12 }, (_, i) => {
     const num = i + 1;
     const angle = num * 30;
@@ -77,6 +74,15 @@ export default function AnalogClock({ size = 300 }: { size?: number }) {
 
   const fontSize = size * 0.077;
 
+  // Blues
+  const faceColor = "#0d1b3e";
+  const rimColor = "#1a3a8f";
+  const tickColor = "#4d8af0";
+  const numeralColor = "#7eb3ff";
+  const handColor = "#a8d4ff";
+  const secondColor = "#60a5fa";
+  const hubColor = "#2563eb";
+
   return (
     <svg
       width={size}
@@ -85,41 +91,40 @@ export default function AnalogClock({ size = 300 }: { size?: number }) {
       aria-label="Analog clock showing current local time"
       role="img"
     >
-      {/* Outer metallic rim gradient */}
       <defs>
         <radialGradient id="rimGradient" cx="40%" cy="35%" r="60%">
-          <stop offset="0%" stopColor="#a8adb0" />
-          <stop offset="50%" stopColor="#6b6e70" />
-          <stop offset="100%" stopColor="#4a4d4f" />
+          <stop offset="0%" stopColor="#2563eb" />
+          <stop offset="50%" stopColor={rimColor} />
+          <stop offset="100%" stopColor="#0f2060" />
         </radialGradient>
         <radialGradient id="faceGradient" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#f6f6f4" />
-          <stop offset="75%" stopColor="#f2f2f0" />
-          <stop offset="100%" stopColor="#e8e8e5" />
+          <stop offset="0%" stopColor="#112060" />
+          <stop offset="100%" stopColor={faceColor} />
         </radialGradient>
-        <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+        <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
           <feDropShadow
             dx="0"
-            dy="4"
-            stdDeviation="6"
-            floodColor="rgba(0,0,0,0.25)"
+            dy="0"
+            stdDeviation="8"
+            floodColor="#2563eb"
+            floodOpacity="0.6"
           />
         </filter>
       </defs>
 
-      {/* Metallic rim */}
+      {/* Rim */}
       <circle
         cx={cx}
         cy={cy}
         r={rimR}
         fill="url(#rimGradient)"
-        filter="url(#softShadow)"
+        filter="url(#glow)"
       />
 
-      {/* Clock face */}
+      {/* Face */}
       <circle cx={cx} cy={cy} r={r} fill="url(#faceGradient)" />
 
-      {/* Tick marks */}
+      {/* Ticks */}
       {ticks.map((tick, i) => (
         <line
           // biome-ignore lint/suspicious/noArrayIndexKey: stable index
@@ -128,13 +133,13 @@ export default function AnalogClock({ size = 300 }: { size?: number }) {
           y1={tick.outer.y}
           x2={tick.inner.x}
           y2={tick.inner.y}
-          stroke="#1B1E1D"
+          stroke={tickColor}
           strokeWidth={tick.isHour ? 2.2 : 1.1}
           strokeLinecap="round"
         />
       ))}
 
-      {/* Arabic numerals */}
+      {/* Numerals */}
       {numerals.map(({ num, pos }) => (
         <text
           key={num}
@@ -144,7 +149,7 @@ export default function AnalogClock({ size = 300 }: { size?: number }) {
           dominantBaseline="central"
           fontSize={fontSize}
           fontWeight="700"
-          fill="#1B1E1D"
+          fill={numeralColor}
           fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
         >
           {num}
@@ -154,15 +159,13 @@ export default function AnalogClock({ size = 300 }: { size?: number }) {
       {/* Hour hand */}
       <path
         d={handPath(hourDeg, r * 0.48, r * 0.08, r * 0.05)}
-        fill="#1B1E1D"
-        style={{ transition: "d 0.3s ease" }}
+        fill={handColor}
       />
 
       {/* Minute hand */}
       <path
         d={handPath(minuteDeg, r * 0.68, r * 0.1, r * 0.038)}
-        fill="#1B1E1D"
-        style={{ transition: "d 0.3s ease" }}
+        fill={handColor}
       />
 
       {/* Second hand */}
@@ -171,21 +174,20 @@ export default function AnalogClock({ size = 300 }: { size?: number }) {
         y1={polarToXY(secondDeg + 180, r * 0.18).y}
         x2={polarToXY(secondDeg, r * 0.75).x}
         y2={polarToXY(secondDeg, r * 0.75).y}
-        stroke="#D34A44"
+        stroke={secondColor}
         strokeWidth={size * 0.008}
         strokeLinecap="round"
       />
-      {/* Second hand counterbalance */}
       <circle
         cx={polarToXY(secondDeg + 180, r * 0.14).x}
         cy={polarToXY(secondDeg + 180, r * 0.14).y}
         r={size * 0.016}
-        fill="#D34A44"
+        fill={secondColor}
       />
 
       {/* Center hub */}
-      <circle cx={cx} cy={cy} r={size * 0.028} fill="#1B1E1D" />
-      <circle cx={cx} cy={cy} r={size * 0.012} fill="#D34A44" />
+      <circle cx={cx} cy={cy} r={size * 0.028} fill={hubColor} />
+      <circle cx={cx} cy={cy} r={size * 0.012} fill={secondColor} />
     </svg>
   );
 }
